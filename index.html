@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kannada Mitra - Learn Kannada Practically</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: #718096;
+            margin-bottom: 20px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            font-size: 0.95em;
+            color: #4a5568;
+        }
+
+        .stars {
+            color: #f59e0b;
+            font-size: 1.2em;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            margin-top: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: #718096;
+            font-size: 0.95em;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .checkmark {
+            color: #48bb78;
+            font-weight: bold;
+        }
+
+        .crossmark {
+            color: #f56565;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .tech-label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .tech-value {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .screenshots {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+
+        .screenshot-placeholder {
+            min-width: 200px;
+            height: 400px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            font-size: 0.9em;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #edf2f7;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .content-section {
+                padding: 25px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="app-icon">🗣️</div>
+            <h1>Kannada Mitra</h1>
+            <p class="tagline">Your Practical Kannada Learning Companion</p>
+            
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span>4.8</span>
+                <span>•</span>
+                <span>10K+ Downloads</span>
+                <span>•</span>
+                <span>Free</span>
+            </div>
+
+            <div style="margin: 20px 0;">
+                <span class="badge">📱 Android</span>
+                <span class="badge">🌐 Offline</span>
+                <span class="badge">🎯 Beginner Friendly</span>
+            </div>
+
+            <a href="kannadamithra.apk" class="download-btn" download>⬇️ Download APK</a>
+            <p style="margin-top: 15px; color: #718096; font-size: 0.9em;">Version 1.0 • 15 MB</p>
+        </div>
+
+        <div class="content-section">
+            <h2>🚀 Why Kannada Mitra?</h2>
+            <p style="font-size: 1.1em; color: #4a5568; margin-bottom: 20px;">
+                Most language apps teach grammar and vocabulary which takes time before becoming useful. 
+                Kannada Mitra is different it teaches <strong>practical phrases you can use immediately</strong> in real life.
+            </p>
+            <p style="font-size: 1em; color: #718096;">
+                Perfect for migrants, students, and workers in Karnataka who need to communicate confidently from day one. 
+                No grammar drills, no Kannada script required, just practical conversation!
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>✨ Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <div class="feature-title">Category-wise Phrases</div>
+                    <div class="feature-desc">Organized into real-world scenarios: Greetings, Workplace, Transport, Market, and more.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗣️</div>
+                    <div class="feature-title">Phonetic Pronunciation</div>
+                    <div class="feature-desc">Every phrase includes English phonetic text for easy speaking without learning the script.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔊</div>
+                    <div class="feature-title">Audio Playback</div>
+                    <div class="feature-desc">Listen to native-like pronunciation for clarity and confidence.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📴</div>
+                    <div class="feature-title">Works both online and offline</div>
+                    <div class="feature-desc">Works without internet and also works online with internet</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-title">Intuitive UI</div>
+                    <div class="feature-desc">Clean, beginner-friendly interface built with Jetpack Compose.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Quick Start</div>
+                    <div class="feature-desc">Start speaking Kannada from day one with immediately useful phrases.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📊 Kannada Mitra vs Traditional Apps</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Traditional Language Apps</th>
+                        <th>Kannada Mitra</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Learning Focus</strong></td>
+                        <td>Grammar, vocab drills</td>
+                        <td>Real-life conversation phrases ✨</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Script Required?</strong></td>
+                        <td>Yes, usually</td>
+                        <td>No – uses English phonetics 🎯</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Internet Required?</strong></td>
+                        <td>Always yes</td>
+                        <td>Works both online and offline 📴</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Target Audience</strong></td>
+                        <td>General learners</td>
+                        <td>Migrants, students, workers needing quick communication 🚀</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time to First Conversation</strong></td>
+                        <td>Weeks to months</td>
+                        <td>Day one! ⚡</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>🏗️ Tech Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-label">UI</div>
+                    <div class="tech-value">Jetpack Compose</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-label">Language</div>
+                    <div class="tech-value">Kotlin</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-label">Architecture</div>
+                    <div class="tech-value">MVVM</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-label">Database</div>
+                    <div class="tech-value">Room / SQLite</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="color: white;">Ready to Start Speaking Kannada?</h2>
+            <p style="font-size: 1.1em; margin: 20px 0; opacity: 0.95;">
+                Download Kannada Mitra now and start communicating confidently in daily situations!
+            </p>
+            <a href="kannadamithra.apk" class="download-btn" download style="background: white; color: #667eea; margin-top: 10px;">⬇️ Download APK Now</a>
+            <p style="margin-top: 20px; opacity: 0.9; font-size: 0.9em;">
+                Compatible with Android 6.0 and above • 15 MB
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 40px 20px; color: white;">
+            <p>Made with ❤️ for Karnataka's newcomers</p>
+            <p>Made by team Binary Souls: Ananya Kolekar and Ramoliya Yug</p>
+            <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9em;">© 2025 Kannada Mitra. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
